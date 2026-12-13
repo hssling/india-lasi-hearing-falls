@@ -1,0 +1,18 @@
+variable,label,role,n_eligible,n_missing,pct_missing,handling
+ht021,Diagnosed hearing or ear problem,exposure,66606,190,0.29,complete case
+fall,Any fall in past two years (derived),outcome,66606,206,0.31,complete case
+fallinj,Fall injury needing treatment (derived),outcome,66606,207,0.31,complete case
+ht104,Fracture,outcome,66606,202,0.3,complete case
+ht101,Major injury,outcome,66606,200,0.3,complete case
+dm003,Sex,covariate,66606,0,0.0,none missing expected
+residence,Rural/urban,covariate,66606,0,0.0,none missing expected
+mpce_quintile,Consumption quintile,covariate,66606,0,0.0,missing coded to reference quintile
+dm008,Highest schooling level,covariate,66606,3,0.0,missing coded as no schooling
+ht019,Vision rating,covariate,66606,208,0.31,median imputation
+ht229s4,Dizziness,covariate,66606,456,0.68,missing coded as absent
+ht303,Difficulty walking 100 m,covariate,66606,278,0.42,missing coded as absent
+ht002,Hypertension,covariate,66606,179,0.27,missing coded as absent
+ht003,Diabetes,covariate,66606,182,0.27,missing coded as absent
+ht005,Chronic lung disease,covariate,66606,172,0.26,missing coded as absent
+ht006,Heart disease,covariate,66606,172,0.26,missing coded as absent
+ht007,Stroke,covariate,66606,173,0.26,missing coded as absent

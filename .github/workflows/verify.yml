@@ -1,0 +1,15 @@
+name: reproduce-and-verify
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas matplotlib
+      - run: python src/13_figures.py
+      - run: python src/10_supplement.py
+      - run: python verify.py
+      - run: python verify.py --selftest

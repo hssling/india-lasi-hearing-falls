@@ -1,0 +1,182 @@
+{
+ "pro_rata_need": {
+  "total_per_phi1": 86426.01512064229,
+  "total_ci": [
+   65520.540248567384,
+   85918.19570968908,
+   105914.76883084993
+  ],
+  "d_min_per_100k": 4.245322225410391,
+  "d_max_per_100k": 67.01834655847513,
+  "atkinson_W_eps1": 0.0001957117740571258,
+  "top5": [
+   "Himachal Pradesh",
+   "Chandigarh",
+   "Uttarakhand",
+   "Uttar Pradesh",
+   "Arunachal Pradesh"
+  ],
+  "bottom5": [
+   "Jammu and Kashmir",
+   "Punjab",
+   "Delhi",
+   "Haryana",
+   "Rajasthan"
+  ],
+  "gain_vs_prorata_need_pct": 0.0
+ },
+ "pro_rata_population": {
+  "total_per_phi1": 86092.46281629843,
+  "total_ci": [
+   64937.88926729412,
+   85752.07351501207,
+   105687.88322395907
+  ],
+  "d_min_per_100k": 4.107009794635114,
+  "d_max_per_100k": 31.14529059508928,
+  "atkinson_W_eps1": 0.000209197019627186,
+  "top5": [
+   "Jharkhand",
+   "Arunachal Pradesh",
+   "Goa",
+   "Maharashtra",
+   "Chhatisgarh"
+  ],
+  "bottom5": [
+   "Punjab",
+   "Sikkim",
+   "Chandigarh",
+   "Kerala",
+   "Karnataka"
+  ],
+  "gain_vs_prorata_need_pct": -0.38593970100120334,
+  "fixed_alloc_beats_prorata_need_share": 0.17,
+  "fixed_alloc_gain_ci_pct": [
+   -1.2506922626147081,
+   -0.3749320331271344,
+   0.43948441343012806
+  ]
+ },
+ "atkinson_eps_0": {
+  "total_per_phi1": 113895.68463036686,
+  "total_ci": [
+   86756.05829587604,
+   112833.12777580976,
+   140563.99531254126
+  ],
+  "d_min_per_100k": 1.061330556352598,
+  "d_max_per_100k": 332.7174737995812,
+  "atkinson_W_eps1": 6.354627243644507e-05,
+  "top5": [
+   "Bihar",
+   "Chandigarh",
+   "Arunachal Pradesh",
+   "Manipur",
+   "Dadra and Nagar Haveli"
+  ],
+  "bottom5": [
+   "Jammu and Kashmir",
+   "Himachal Pradesh",
+   "Punjab",
+   "Uttarakhand",
+   "Delhi"
+  ],
+  "gain_vs_prorata_need_pct": 31.784028768860374,
+  "fixed_alloc_beats_prorata_need_share": 1.0,
+  "fixed_alloc_gain_ci_pct": [
+   26.323752911653703,
+   31.810310957511987,
+   37.15091516967537
+  ]
+ },
+ "atkinson_eps_0.5": {
+  "total_per_phi1": 92250.18437603679,
+  "total_ci": [
+   69843.6582811228,
+   91790.97737300493,
+   113183.57888343089
+  ],
+  "d_min_per_100k": 1.4183233489578237,
+  "d_max_per_100k": 44.507168555206086,
+  "atkinson_W_eps1": 0.0002009397262282295,
+  "top5": [
+   "Jharkhand",
+   "Maharashtra",
+   "Odisha",
+   "Assam",
+   "Uttar Pradesh"
+  ],
+  "bottom5": [
+   "Mizoram",
+   "Sikkim",
+   "Meghalaya",
+   "Jammu and Kashmir",
+   "Nagaland"
+  ],
+  "gain_vs_prorata_need_pct": 6.738907546835904,
+  "fixed_alloc_beats_prorata_need_share": 1.0,
+  "fixed_alloc_gain_ci_pct": [
+   5.68451272944383,
+   6.713093652101931,
+   7.751733096578681
+  ]
+ },
+ "atkinson_eps_1": {
+  "total_per_phi1": 86092.46281629844,
+  "total_ci": [
+   64937.88926729413,
+   85752.07351501207,
+   105687.88322395907
+  ],
+  "d_min_per_100k": 4.107009794635115,
+  "d_max_per_100k": 31.14529059508928,
+  "atkinson_W_eps1": 0.000209197019627186,
+  "top5": [
+   "Jharkhand",
+   "Arunachal Pradesh",
+   "Goa",
+   "Maharashtra",
+   "Chhatisgarh"
+  ],
+  "bottom5": [
+   "Punjab",
+   "Sikkim",
+   "Chandigarh",
+   "Kerala",
+   "Karnataka"
+  ],
+  "gain_vs_prorata_need_pct": -0.38593970100118113
+ },
+ "atkinson_eps_2": {
+  "total_per_phi1": 82578.99178612369,
+  "total_ci": [
+   62342.62469572467,
+   82240.21486472533,
+   101328.38281047533
+  ],
+  "d_min_per_100k": 9.163310085731814,
+  "d_max_per_100k": 25.23397727896061,
+  "atkinson_W_eps1": 0.00020680796468500718,
+  "top5": [
+   "Nagaland",
+   "Arunachal Pradesh",
+   "Meghalaya",
+   "Goa",
+   "Tamil Nadu"
+  ],
+  "bottom5": [
+   "Punjab",
+   "Chandigarh",
+   "West Bengal",
+   "Kerala",
+   "Karnataka"
+  ],
+  "gain_vs_prorata_need_pct": -4.45123303342001,
+  "fixed_alloc_beats_prorata_need_share": 0.0,
+  "fixed_alloc_gain_ci_pct": [
+   -5.336670449385829,
+   -4.456007863759309,
+   -3.623088080083283
+  ]
+ }
+}

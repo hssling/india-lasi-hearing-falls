@@ -1,0 +1,94 @@
+{
+ "state_varying": {
+  "pop45_2026_m": 395.1,
+  "fall_injuries_per_year_m": [
+   24.2,
+   24.8,
+   25.4
+  ],
+  "attributable_per_year_thousand": [
+   524.7,
+   679.9,
+   872.6
+  ],
+  "paf_pct": [
+   2.1,
+   2.7,
+   3.5
+  ],
+  "hearing_problem_persons_m": [
+   26.9,
+   27.6,
+   28.5
+  ]
+ },
+ "_long": {
+  "pop45_2026_m": 395.1,
+  "fall_injuries_per_year_m": [
+   24.2,
+   24.8,
+   25.4
+  ],
+  "attributable_per_year_thousand": [
+   531.0,
+   692.2,
+   860.6
+  ],
+  "paf_pct": [
+   2.1,
+   2.8,
+   3.5
+  ],
+  "hearing_problem_persons_m": [
+   26.7,
+   27.6,
+   28.4
+  ]
+ },
+ "_common": {
+  "pop45_2026_m": 395.1,
+  "fall_injuries_per_year_m": [
+   24.1,
+   24.8,
+   25.4
+  ],
+  "attributable_per_year_thousand": [
+   558.1,
+   717.7,
+   877.6
+  ],
+  "paf_pct": [
+   2.2,
+   2.9,
+   3.5
+  ],
+  "hearing_problem_persons_m": [
+   26.9,
+   27.6,
+   28.5
+  ]
+ },
+ "_commonlong": {
+  "pop45_2026_m": 395.1,
+  "fall_injuries_per_year_m": [
+   24.2,
+   24.8,
+   25.6
+  ],
+  "attributable_per_year_thousand": [
+   551.1,
+   718.6,
+   881.1
+  ],
+  "paf_pct": [
+   2.3,
+   2.9,
+   3.5
+  ],
+  "hearing_problem_persons_m": [
+   26.8,
+   27.7,
+   28.5
+  ]
+ }
+}
