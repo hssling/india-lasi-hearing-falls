@@ -24,9 +24,10 @@ IND = os.environ.get("LASI_SAV", "data_raw/3_LASI_W1_Individual_v4.sav")
 # biomarker file: extracted once from the durable IIPS zip into the system temp folder (unit-level data stay out of the project)
 import os, tempfile
 BIO_ZIP = os.environ.get("LASI_BIO_ZIP", "data_raw/65dc53fced0231708938236.zip")
-BIO = os.path.join(tempfile.gettempdir(), "lasi_bio", "4_LASI_W1_Biomarker.sav")
-if not os.path.exists(BIO):
-    os.makedirs(os.path.dirname(BIO), exist_ok=True); zipfile.ZipFile(BIO_ZIP).extract("4_LASI_W1_Biomarker.sav", os.path.dirname(BIO))
+import atexit, shutil
+_TMP = tempfile.mkdtemp(prefix="lasi_bio_")            # private (0700) per-run folder; removed on exit
+atexit.register(shutil.rmtree, _TMP, True)
+BIO = zipfile.ZipFile(BIO_ZIP).extract("4_LASI_W1_Biomarker.sav", _TMP)
 OUT = os.environ.get("LHF_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/" + "outputs/"
 rng = np.random.default_rng(20261213)
 
