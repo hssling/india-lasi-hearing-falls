@@ -15,7 +15,7 @@
 | 0.9 | 1.60 | 1.50 | 1.43 | 3.2 |
 | 1.0 | 1.59 | 1.50 | 1.43 | 2.9 |
 
-Specificity 0.95 omitted: implies about two thirds of reported diagnoses are false positives. A sensitivity of 0.35 matches the ratio of reported diagnosis (6.9%) to modelled moderate-or-worse hearing loss (19.9%). The attributable fraction does not depend on specificity; it assumes equal risk in diagnosed and undiagnosed hearing loss.
+Specificity 0.95 omitted: implies about two thirds of reported diagnoses are false positives. A sensitivity of 0.35 matches the ratio of reported diagnosis (6.9%) to modelled moderate-or-worse hearing loss (19.9%). The attributable fraction does not depend on specificity; it assumes equal risk in diagnosed and undiagnosed hearing loss. At specificity below 1.00, a sensitivity of 0.35 implies a true prevalence below 19.9%.
 
 ## Table S2. Subgroup doubly robust risk differences for fall injury (pp, village-clustered 95% CI)
 
@@ -135,7 +135,7 @@ Cross-fitted DR-learner, out-of-fold quintiles (RD pp): Q1 8.6 (1.2 to 16.0), Q2
 | West Bengal | 100.52 | 32.2 | 32.32 | detailed table |
 | **Total** | 1423.8 | 27.7 | 395.1 | |
 
-## Table S6. Additional analyses added after internal review (B = 100 cluster bootstrap each)
+## Table S6. Additional analyses added after the protocol (B = 100 cluster bootstrap each)
 
 | Analysis | n | ATE RR (95% CI) | ATE RD, pp (95% CI) | ATT RR (95% CI) | E-value |
 |---|---|---|---|---|---|
@@ -146,7 +146,7 @@ Cross-fitted DR-learner, out-of-fold quintiles (RD pp): Q1 8.6 (1.2 to 16.0), Q2
 | Any fall, with added confounders | 66,399 | 1.26 (1.16 to 1.38) | 5.1 (3.1 to 7.4) | 1.23 (1.07 to 1.49) | 1.83 |
 | Comparison outcome: major injury from a non-fall cause (fall-caused injuries excluded) | 60,939 | 1.51 (1.23 to 1.84) | 2.0 (1.0 to 3.3) | 1.46 (1.17 to 1.80) | 2.38 |
 
-The fall-injury main-model estimate re-run with a different bootstrap ordering gave a risk ratio of 1.43 (1.26 to 1.62) against 1.43 (1.23 to 1.65) in the main run, which shows the instability of intervals at B = 100.
+A second bootstrap run of the main fall-injury model gave a risk ratio of 1.43 (1.26 to 1.62) against 1.43 (1.23 to 1.65), indicating Monte Carlo variation in the limits at B = 100.
 
 
 ## Table S7. Missing data among respondents aged 45 and older (n = 66,606) and handling in the analysis

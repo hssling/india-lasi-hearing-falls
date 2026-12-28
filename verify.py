@@ -62,7 +62,7 @@ def expected():
         ("drop mediators", f"ATE risk ratio {r2(pt(CD['fallinj'], 'rr'))}, {r2(CD['fallinj']['ci_rr'][0])} to {r2(CD['fallinj']['ci_rr'][1])}"),
         ("extra covariates", f"({r2(pt(CX['fallinj'], 'rr'))}, {r2(CX['fallinj']['ci_rr'][0])} to {r2(CX['fallinj']['ci_rr'][1])})"),
         ("misclassification range", f"from {r2(T1['misclass_grid']['1.0_1.0'])} to {r2(max(v for k, v in T1['misclass_grid'].items() if float(k.split('_')[1]) >= 0.98 and float(k.split('_')[0]) >= 0.5))}"),
-        ("misclassification Se 0.35", f"corrected risk ratio was {r2(T1['misclass_grid']['0.35_1.0'])} to {r2(T1['misclass_grid']['0.35_0.98'])} and the attributable fraction {r1(100 * T1['misclass_paf']['0.35_1.0']['paf'])}%, against {r1(100 * T1['misclass_paf']['1.0_1.0']['paf'])}% without"),
+        ("misclassification Se 0.35", f"corrected risk ratio was {r2(T1['misclass_grid']['0.35_1.0'])} and the attributable fraction {r1(100 * T1['misclass_paf']['0.35_1.0']['paf'])}%, against {r1(100 * T1['misclass_paf']['1.0_1.0']['paf'])}% uncorrected"),
         ("mediation pp", f"{r1(100 * dm['point']['nie'])} percentage points of a {r1(100 * dm['point']['total'])}-point"),
         ("mediation share", f"about {pc(dm['point']['prop_med'])}% of the excess"),
         ("attenuation all4", f"by {pc(dm['pct_logodds_attenuation_point']['all4'])}% (95% CI {pc(dm['ci_atten_all4'][0])}% to {pc(dm['ci_atten_all4'][1])}%)"),

@@ -20,7 +20,7 @@
  "drop mediators": "ATE risk ratio 1.47, 1.26 to 1.69",
  "extra covariates": "(1.41, 1.24 to 1.59)",
  "misclassification range": "from 1.43 to 1.65",
- "misclassification Se 0.35": "corrected risk ratio was 1.54 to 1.71 and the attributable fraction 9.6%, against 2.9% without",
+ "misclassification Se 0.35": "corrected risk ratio was 1.54 and the attributable fraction 9.6%, against 2.9% uncorrected",
  "mediation pp": "0.5 percentage points of a 4.4-point",
  "mediation share": "about 12% of the excess",
  "attenuation all4": "by 10% (95% CI 7% to 22%)",

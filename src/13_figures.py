@@ -35,7 +35,7 @@ plt.tight_layout(rect=(0, 0.04, 0.8, 1)); fig.savefig(os.path.join(FIG, "Figure1
 # ---- Figure 2
 D = J("decision_model.json")
 items = [(f"phi = {p}", D["by_phi"][k]["averted_per_1000_aided_3y"], BLUE) for p, k in (("0.1", "0.1"), ("0.5", "0.5"), ("1.0", "1.0"))]
-items.append(("Trial-anchored (upper scenario)", D["achieve_anchor"]["averted_per_1000_aided_3y"], ORANGE))
+items.append(("Trial-derived (upper scenario)", D["achieve_anchor"]["averted_per_1000_aided_3y"], ORANGE))
 fig, ax = plt.subplots(figsize=(6.6, 2.9), dpi=300)
 for i, (lab, (lo, med, hi), col) in enumerate(items):
     y = len(items) - 1 - i

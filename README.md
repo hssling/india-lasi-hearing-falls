@@ -4,7 +4,7 @@ Code and aggregate results for: Siddalingaiah HS, Balakrishna S. *Hearing loss a
 India: a doubly robust analysis and what a public hearing-aid programme could buy* (manuscript in preparation).
 
 ## What the analysis does
-- **Exposure and outcome:** a doctor-diagnosed hearing problem and a fall injury needing treatment in the past two
+- **Exposure and outcome:** a diagnosed hearing or ear problem and a fall injury needing treatment in the past two
   years, in the Longitudinal Ageing Study in India (LASI) Wave 1, 2017-19 (n = 66,416 aged 45+). The fall-injury
   outcome corrects a questionnaire skip pattern and reproduces the Harmonized LASI variable exactly (SM1).
 - **Estimation:** doubly robust (augmented inverse-probability-weighted) risk ratios and differences for the
