@@ -16,13 +16,12 @@ India: a doubly robust analysis and what a public hearing-aid programme could bu
 - **Decision analysis:** fall injuries averted and hospital-cost offset of a one-ear hearing-aid programme at the
   Health Technology Assessment in India budget, with the aid effect an explicit assumption (`03`), and an equity-weighted
   state allocation (`05`).
-- `06_lasi_dad_workspace.py` is a validation script written to run inside the LASI-DAD workspace; it is not part of the
-  results reported here.
+- LASI-DAD is not used in this analysis.
 
 ## Reproduce
 - **From the shipped outputs (no microdata needed):**
   `python src/13_figures.py && python src/10_supplement.py && python verify.py`
-  `verify.py` recomputes 50 reported numbers from `outputs/` and compares them with `results/expected_key_results.json`;
+  `verify.py` recomputes 51 reported numbers from `outputs/` and compares them with `results/expected_key_results.json`;
   `python verify.py --selftest` checks that a changed number is caught.
 - **From the microdata:** request LASI Wave 1 from the International Institute for Population Sciences (IIPS) or the
   Gateway to Global Aging Data, then set `LASI_SAV` (individual file `3_LASI_W1_Individual_v4.sav`) and `LASI_BIO_ZIP`

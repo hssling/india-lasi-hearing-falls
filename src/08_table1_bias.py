@@ -1,5 +1,6 @@
 """Table 1 (weighted descriptives by hearing status) and a misclassification sensitivity grid for the exposure (hearing problem diagnosed by a doctor).
-Grid, not priors: LASI cannot validate the exposure item; LASI-DAD (audiometry) is expected to supply sensitivity/specificity later."""
+Grid, not priors: the LASI public file has no audiometry, so the exposure item cannot be validated here.
+Sensitivities of 0.2 to 0.4 cover the case where most hearing loss is undiagnosed. LASI-DAD is not used."""
 import os
 import sys, json, numpy as np
 src = open(os.environ.get("LHF_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/" + "src/01_core_estimates.py", encoding="utf-8").read()
@@ -30,7 +31,8 @@ r1, r0 = res['risk_ate1'], res['risk_ate0']; p_obs = w[A == 1].sum() / w.sum()
 print(f"\nobserved adjusted risks r1={r1:.3f} r0={r0:.3f} RR={r1/r0:.2f}; observed prevalence {p_obs:.3f}")
 print("corrected RR if exposure is non-differentially misclassified (rows Se, cols Sp); '-' = infeasible")
 grid = {}
-for se in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+paf = {}
+for se in (0.2, 0.3, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
     line = []
     for sp in (0.95, 0.98, 0.99, 1.0):
         pt = (p_obs + sp - 1) / (se + sp - 1)
@@ -40,6 +42,6 @@ for se in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
         try: R1, R0 = np.linalg.solve(M, b)
         except Exception: line.append('   -'); continue
         if R0 <= 0 or R1 <= 0: line.append('   -'); continue
-        line.append(f"{R1/R0:4.2f}"); grid[f"{se}_{sp}"] = float(R1 / R0)
-    print(f"Se {se:.1f}: " + "  ".join(line))
-json.dump(dict(table1=rows, misclass_grid=grid, n=[n1, n0]), open(OUT + "table1_bias.json", "w"), indent=1)
+        line.append(f"{R1/R0:4.2f}"); grid[f"{se}_{sp}"] = float(R1 / R0); paf[f"{se}_{sp}"] = dict(true_prev=float(pt), paf=float(pt * (R1 - R0) / (pt * R1 + (1 - pt) * R0)))
+    print(f"Se {se:.2f}: " + "  ".join(line))
+json.dump(dict(table1=rows, misclass_grid=grid, misclass_paf=paf, p_obs=float(p_obs), n=[n1, n0]), open(OUT + "table1_bias.json", "w"), indent=1)

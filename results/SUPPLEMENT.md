@@ -1,17 +1,21 @@
-# Supplementary material (draft v0.3, state model re-run with 1,000 + 1,000 draws; allocation on official denominators)
+# Appendix 2. Supplementary tables
 
 ## Table S1. Corrected risk ratio for fall injury if hearing-problem diagnosis is non-differentially misclassified (observed adjusted RR 1.43)
 
-| Sensitivity | Spec 0.98 | Spec 0.99 | Spec 1.00 |
-|---|---|---|---|
-| 0.5 | 1.65 | 1.55 | 1.48 |
-| 0.6 | 1.63 | 1.53 | 1.46 |
-| 0.7 | 1.62 | 1.52 | 1.45 |
-| 0.8 | 1.61 | 1.51 | 1.44 |
-| 0.9 | 1.60 | 1.50 | 1.43 |
-| 1.0 | 1.59 | 1.50 | 1.43 |
+| Sensitivity | Corrected RR, Spec 0.98 | Corrected RR, Spec 0.99 | Corrected RR, Spec 1.00 | Corrected attributable fraction, % |
+|---|---|---|---|---|
+| 0.2 | 1.95 | 1.83 | 1.75 | 20.6 |
+| 0.3 | 1.75 | 1.65 | 1.57 | 11.7 |
+| 0.35 | 1.71 | 1.61 | 1.54 | 9.6 |
+| 0.4 | 1.68 | 1.58 | 1.51 | 8.1 |
+| 0.5 | 1.65 | 1.55 | 1.48 | 6.2 |
+| 0.6 | 1.63 | 1.53 | 1.46 | 5.1 |
+| 0.7 | 1.62 | 1.52 | 1.45 | 4.3 |
+| 0.8 | 1.61 | 1.51 | 1.44 | 3.7 |
+| 0.9 | 1.60 | 1.50 | 1.43 | 3.2 |
+| 1.0 | 1.59 | 1.50 | 1.43 | 2.9 |
 
-Specificity 0.95 omitted: implies about two thirds of reported diagnoses are false positives.
+Specificity 0.95 omitted: implies about two thirds of reported diagnoses are false positives. A sensitivity of 0.35 matches the ratio of reported diagnosis (6.9%) to modelled moderate-or-worse hearing loss (19.9%). The attributable fraction does not depend on specificity; it assumes equal risk in diagnosed and undiagnosed hearing loss.
 
 ## Table S2. Subgroup doubly robust risk differences for fall injury (pp, village-clustered 95% CI)
 
@@ -131,7 +135,7 @@ Cross-fitted DR-learner, out-of-fold quintiles (RD pp): Q1 8.6 (1.2 to 16.0), Q2
 | West Bengal | 100.52 | 32.2 | 32.32 | detailed table |
 | **Total** | 1423.8 | 27.7 | 395.1 | |
 
-## Table S6. Additional analyses requested after independent review (B = 100 cluster bootstrap each)
+## Table S6. Additional analyses added after internal review (B = 100 cluster bootstrap each)
 
 | Analysis | n | ATE RR (95% CI) | ATE RD, pp (95% CI) | ATT RR (95% CI) | E-value |
 |---|---|---|---|---|---|
@@ -167,4 +171,4 @@ The fall-injury main-model estimate re-run with a different bootstrap ordering g
 | Heart disease | covariate | 172 | 0.26 | missing coded as absent |
 | Stroke | covariate | 173 | 0.26 | missing coded as absent |
 
-Unweighted counts. Derived fall outcomes follow the skip-pattern correction in SM1. Source: src/11_missingness.py.
+Unweighted counts. Derived fall outcomes follow the skip-pattern correction in SM1.
