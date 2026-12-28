@@ -1,0 +1,10 @@
+{
+ "pop45_weighted": 327439767.49,
+ "inj_cases45_weighted": 1599537.29,
+ "inj_cases45_unweighted": 4084,
+ "cost45_total": 58109.668819818515,
+ "cost45_total_completed": 57917.90589876734,
+ "cost45_medical": 53710.78042676954,
+ "cost45_net": 53174.469655558954,
+ "missing_cost": 0
+}

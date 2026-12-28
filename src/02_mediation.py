@@ -41,7 +41,7 @@ yn = lambda s: np.where(s == 1, 1.0, np.where(s == 2, 0.0, np.nan))
 d['A'] = yn(d.ht021)
 d['fall'] = np.where((d.ht103 == 1) | (d.ht102as7 == 1), 1.0, np.where(d.ht103 == 2, 0.0, np.nan))
 # fall injury = serious fall injury needing treatment (ht103b) OR fall-caused major injury that received treatment (ht102as7 & ht102);
-# matches Harmonized LASI r1fallinj exactly (7,379 events); ht103b alone misses 785 (resolved 2026-12-12)
+# matches Harmonized LASI r1fallinj exactly (7,379 events); ht103b alone misses 792 (resolved 2026-12-12)
 d['fallinj'] = np.where(d.fall == 1, np.where((d.ht103b == 1) | ((d.ht102as7 == 1) & (d.ht102 == 1)), 1.0, np.where(d.ht103b == 2, 0.0, np.nan)), np.where(d.fall == 0, 0.0, np.nan))
 d['fracture'] = yn(d.ht104); d['majinj'] = yn(d.ht101)
 d['w'] = d.indiaindividualweight / d.indiaindividualweight.mean()

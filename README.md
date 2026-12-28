@@ -21,7 +21,7 @@ India: a doubly robust analysis and what a public hearing-aid programme could bu
 ## Reproduce
 - **From the shipped outputs (no microdata needed):**
   `python src/13_figures.py && python src/10_supplement.py && python verify.py`
-  `verify.py` recomputes 51 reported numbers from `outputs/` and compares them with `results/expected_key_results.json`;
+  `verify.py` recomputes 66 reported numbers from `outputs/` and compares them with `results/expected_key_results.json`;
   `python verify.py --selftest` checks that a changed number is caught.
 - **From the microdata:** request LASI Wave 1 from the International Institute for Population Sciences (IIPS) or the
   Gateway to Global Aging Data, then set `LASI_SAV` (individual file `3_LASI_W1_Individual_v4.sav`) and `LASI_BIO_ZIP`

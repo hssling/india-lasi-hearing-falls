@@ -8,12 +8,13 @@ Usage: python verify.py            (manuscript if present, else frozen expected 
        python verify.py --selftest (alters one number and requires a failure)
 Exit code 1 on any failure.
 """
-import json, math, pathlib, re, sys
+import json, math, os, pathlib, re, sys
 
 P = pathlib.Path(__file__).resolve().parent
 O = P / "outputs"
-MS = P / "manuscript" / "MANUSCRIPT_v0.5_AgeAgeing_2026-12-28.md"
+MS = P / "manuscript" / os.environ.get("MS_FILE", "MANUSCRIPT_IP_2026-12-28.md")
 SUP = P / "manuscript" / "SUPPLEMENT_v0.5_2026-12-28.md"
+SM = P / "manuscript" / "SUPPLEMENTARY_METHODS_v0.5_2026-12-28.md"
 FROZEN = P / "results" / "expected_key_results.json"
 
 
@@ -42,7 +43,7 @@ def expected():
     phi = lambda p, k: D["by_phi"][p][k] if k == "averted_per_1000_aided_3y" else D["by_phi"][p]["one_ear"][k]
     out = [
         ("n", f"Of {T1['n'][0] + T1['n'][1]:,} respondents, {T1['n'][0]:,}"),
-        ("crude fall injury", f"{r1(t1['Fall injury needing treatment, 2 y, %'][0])}% in them and {r1(t1['Fall injury needing treatment, 2 y, %'][1])}% in others"),
+        ("crude fall injury", f"{r1(t1['Fall injury needing treatment, 2 y, %'][0])}% vs {r1(t1['Fall injury needing treatment, 2 y, %'][1])}%"),
         ("crude any fall", f"any fall ({r1(t1['Any fall, 2 y, %'][0])}% vs {r1(t1['Any fall, 2 y, %'][1])}%)"),
         ("crude fracture", f"fracture ({r1(t1['Fracture, 2 y, %'][0])}% vs {r1(t1['Fracture, 2 y, %'][1])}%)"),
         ("crude major", f"major injury ({r1(t1['Major injury, 2 y, %'][0])}% vs {r1(t1['Major injury, 2 y, %'][1])}%)"),
@@ -60,7 +61,7 @@ def expected():
         ("cancer control", f"risk ratio {r2(pt(C['nc_cancer'], 'rr'))}, 95% CI {r2(C['nc_cancer']['ci_rr'][0])} to {r2(C['nc_cancer']['ci_rr'][1])}"),
         ("non-fall comparison", f"ATE risk ratio {r2(pt(CN['nonfall_inj'], 'rr'))}, 95% CI {r2(CN['nonfall_inj']['ci_rr'][0])} to {r2(CN['nonfall_inj']['ci_rr'][1])}; n = {pt(CN['nonfall_inj'], 'n'):,}"),
         ("drop mediators", f"ATE risk ratio {r2(pt(CD['fallinj'], 'rr'))}, {r2(CD['fallinj']['ci_rr'][0])} to {r2(CD['fallinj']['ci_rr'][1])}"),
-        ("extra covariates", f"({r2(pt(CX['fallinj'], 'rr'))}, {r2(CX['fallinj']['ci_rr'][0])} to {r2(CX['fallinj']['ci_rr'][1])})"),
+        ("extra covariates", f"({r2(pt(CX['fallinj'], 'rr'))}, {r2(CX['fallinj']['ci_rr'][0])} to {r2(CX['fallinj']['ci_rr'][1])};"),
         ("misclassification range", f"from {r2(T1['misclass_grid']['1.0_1.0'])} to {r2(max(v for k, v in T1['misclass_grid'].items() if float(k.split('_')[1]) >= 0.98 and float(k.split('_')[0]) >= 0.5))}"),
         ("misclassification Se 0.35", f"corrected risk ratio was {r2(T1['misclass_grid']['0.35_1.0'])} and the attributable fraction {r1(100 * T1['misclass_paf']['0.35_1.0']['paf'])}%, against {r1(100 * T1['misclass_paf']['1.0_1.0']['paf'])}% uncorrected"),
         ("mediation pp", f"{r1(100 * dm['point']['nie'])} percentage points of a {r1(100 * dm['point']['total'])}-point"),
@@ -74,7 +75,7 @@ def expected():
         ("rhat", f"r-hat at most {math.ceil(100 * max(SB['rhat'].values())) / 100:.2f}"),
         ("divergences", "no divergent transitions" if SB["divergences"] == 0 else f"{SB['divergences']} divergent"),
         ("PAF", f"about {r1(OD['paf_pct'][1])}% of fall injuries (95% interval {r1(OD['paf_pct'][0])}% to {r1(OD['paf_pct'][2])}%"),
-        ("pop 45+", f"{OD['pop45_2026_m']} million people aged 45"),
+        ("pop 45+", f"{OD['pop45_2026_m']} million;"),
         ("fall injuries/yr", f"about {OD['fall_injuries_per_year_m'][1]} million people with a fall injury"),
         ("attributable/yr", f"roughly {thou(round(OD['attributable_per_year_thousand'][1], -1) * 1000)} ({thou(round(OD['attributable_per_year_thousand'][0]) * 1000)} to {thou(round(OD['attributable_per_year_thousand'][2]) * 1000)})"),
         ("hearing persons", f"about {OD['hearing_problem_persons_m'][1]} million people have a diagnosed"),
@@ -88,12 +89,21 @@ def expected():
     out += [
         ("trial scenario", f"(median {r2(A['phi'][1])}) | {r1(A['averted_per_1000_aided_3y'][1])} ({r1(A['averted_per_1000_aided_3y'][0])} to {r1(A['averted_per_1000_aided_3y'][2])}) | {r1(A['offset_pct_one_ear'][1])} ({r1(A['offset_pct_one_ear'][0])} to {r1(A['offset_pct_one_ear'][2])})"),
         ("break-even", f"about {10 * D['phi_star_10'][1]:.0f} times (95% interval {10 * D['phi_star_10'][0]:.0f} to {10 * D['phi_star_10'][2]:.0f})"),
-        ("prorata benchmark", f"averts about {thou(round(AC['pro_rata_need']['total_per_phi1'], -3))} fall injuries"),
+        ("prorata benchmark", f"about {thou(round(AC['pro_rata_need']['total_per_phi1'], -3))} fall injuries"),
         ("eps0 common", f"{AC['atkinson_eps_0']['gain_vs_prorata_need_pct']:.0f}% more ({AC['atkinson_eps_0']['fixed_alloc_gain_ci_pct'][0]:.0f}% to {AC['atkinson_eps_0']['fixed_alloc_gain_ci_pct'][2]:.0f}%)"),
         ("eps0.5 common", f"(epsilon = 0.5) {AC['atkinson_eps_0.5']['gain_vs_prorata_need_pct']:.0f}% more"),
         ("eps2 common", f"(epsilon = 2) {-AC['atkinson_eps_2']['gain_vs_prorata_need_pct']:.0f}% fewer"),
         ("state-varying gains", f"({AL['atkinson_eps_0']['gain_vs_prorata_need_pct']:.0f}% and {AL['atkinson_eps_0.5']['gain_vs_prorata_need_pct']:.0f}%)"),
     ]
+    CR, NS = j("crude_risks.json"), j("nss80_inputs.json"); nf = CN["nonfall_inj"]
+    p1 = lambda k: f"{r1(100 * CR[k]['exposed'])}% vs {r1(100 * CR[k]['unexposed'])}%"
+    h = NS["inj_cases45_weighted"] / ((1 - (1 - 0.1227) ** 0.5) * NS["pop45_weighted"])
+    out += [("T2 crude " + k, p1(k)) for k in ("fallinj", "fall", "majinj", "fracture", "nonfall_inj", "nc_teeth", "nc_cancer")]
+    out += [("T2 non-fall RD", f"{r1(100 * pt(nf, 'rd'))} ({r1(100 * nf['ci_rd'][0])} to {r1(100 * nf['ci_rd'][1])})"),
+            ("T2 non-fall ATT", ci2(pt(nf, "att_rr"), *nf["ci_att_rr"])), ("T2 non-fall E", f"{r2(nf['evalue_rr_point'])} ({r2(nf['evalue_rr_ci'])})"),
+            ("SM1 counts", f"{CR['all_ages']['fallers']:,} fallers and {CR['all_ages']['non_fallers']:,} non-fallers"),
+            ("SM1 missed", f"miss {CR['all_ages']['missed_by_ht103b']:,} of the {CR['all_ages']['fallinj']:,} respondents"),
+            ("events 45+", f"{CR['adults45']['fallinj']:,} events"), ("NSS mean cost", f"mean INR {thou(NS['cost45_total'])}"), ("hospital share", f"{r1(100 * h)}% of fall injuries")]
     return out
 
 
@@ -111,7 +121,7 @@ def main(argv):
         FROZEN.parent.mkdir(exist_ok=True); json.dump(dict(E), open(FROZEN, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print(f"froze {len(E)} strings to {FROZEN}"); return 0
     if MS.exists():
-        text = tables_text(MS.read_text(encoding="utf-8") + (SUP.read_text(encoding="utf-8") if SUP.exists() else ""))
+        text = tables_text(MS.read_text(encoding="utf-8") + "".join(f.read_text(encoding="utf-8") for f in (SUP, SM) if f.exists()))
         if "--selftest" in argv:
             text = text.replace("1.43 (95% CI 1.23", "1.44 (95% CI 1.23")
         bad = [(k, s) for k, s in E if not present(s, text)]; src = "manuscript"

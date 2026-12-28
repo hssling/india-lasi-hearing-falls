@@ -3,7 +3,7 @@ LASI Wave 1 (2017-19): hearing problem -> falls / fall injury / fracture / major
 
 Core estimates for the feasibility + protocol stage (NOT a final analysis):
   * corrected fall definition (LASI skips HT103 for people who already reported a fall-related major injury;
-    verified against the Harmonized LASI A.3 variable r1fall: 12,672 fallers, 60,496 non-fallers, exact match)
+    verified against the Harmonized LASI A.3 variable r1fall: 12,672 fallers, 60,497 non-fallers, exact match)
   * survey-weighted logistic OR, and AIPW (doubly robust) risk difference / risk ratio (ATE and ATT)
   * design-honest intervals: stratified cluster bootstrap (strata = state, clusters = ssuid)
   * E-values; negative-control outcomes
@@ -38,7 +38,7 @@ def yn(s):  # LASI 1=yes 2=no
 d['A'] = yn(d.ht021)
 d['fall'] = np.where((d.ht103 == 1) | (d.ht102as7 == 1), 1.0, np.where(d.ht103 == 2, 0.0, np.nan))
 # fall injury = serious fall injury needing treatment (ht103b) OR fall-caused major injury that received treatment (ht102as7 & ht102);
-# matches Harmonized LASI r1fallinj exactly (7,379 events); ht103b alone misses 785 (resolved 2026-12-12)
+# matches Harmonized LASI r1fallinj exactly (7,379 events); ht103b alone misses 792 (resolved 2026-12-12)
 d['fallinj'] = np.where(d.fall == 1, np.where((d.ht103b == 1) | ((d.ht102as7 == 1) & (d.ht102 == 1)), 1.0, np.where(d.ht103b == 2, 0.0, np.nan)), np.where(d.fall == 0, 0.0, np.nan))
 d['fracture'] = yn(d.ht104)
 d['majinj'] = yn(d.ht101)
